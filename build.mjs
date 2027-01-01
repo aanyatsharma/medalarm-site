@@ -20,9 +20,9 @@ const { base, origin } = config
 
 // Only these files (and VERSIONS.md) are ever read from the app repo.
 const POLICIES = [
-  { id: 'privacy', file: 'PRIVACY_POLICY.md', path: 'privacy/', title: 'Privacy Policy', description: 'What MedAlarm collects, why, how long we keep it, and your choices.' },
-  { id: 'health-data', file: 'CONSUMER_HEALTH_DATA_POLICY.md', path: 'consumer-health-data/', title: 'Consumer Health Data Privacy Policy', description: 'How MedAlarm handles consumer health data, and your rights over it.' },
-  { id: 'terms', file: 'TERMS_OF_USE.md', path: 'terms/', title: 'Terms of Use', description: 'The agreement for using MedAlarm.' },
+  { id: 'privacy', file: 'PRIVACY_POLICY.md', path: 'privacy/', title: 'Privacy Policy', description: 'What Doscipline collects, why, how long we keep it, and your choices.' },
+  { id: 'health-data', file: 'CONSUMER_HEALTH_DATA_POLICY.md', path: 'consumer-health-data/', title: 'Consumer Health Data Privacy Policy', description: 'How Doscipline handles consumer health data, and your rights over it.' },
+  { id: 'terms', file: 'TERMS_OF_USE.md', path: 'terms/', title: 'Terms of Use', description: 'The agreement for using Doscipline.' },
 ]
 
 function stop(message) {
@@ -82,14 +82,14 @@ function page({ path, title, description, body }) {
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>${path === '' ? 'MedAlarm: medication reminders for iPhone' : `${title} | MedAlarm`}</title>
+<title>${path === '' ? 'Doscipline: medication reminders for iPhone' : `${title} | Doscipline`}</title>
 ${notFound ? '<meta name="robots" content="noindex">' : `<meta name="description" content="${escape(description)}">\n<link rel="canonical" href="${origin}${base}${path}">`}
 <link rel="icon" type="image/svg+xml" href="${base}icon.svg">
 <link rel="stylesheet" href="${base}style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header><div class="wrap"><a class="brand" href="${base}">${src('icon.svg').trim()}MedAlarm</a></div></header>
+<header><div class="wrap"><a class="brand" href="${base}">${src('icon.svg').trim()}Doscipline</a></div></header>
 <main id="main" class="wrap" tabindex="-1">
 ${body.trim()}
 </main>
@@ -97,7 +97,7 @@ ${body.trim()}
 <nav aria-label="Policies and help"><ul>
 ${links}
 </ul></nav>
-<p>MedAlarm is a reminder tool, not medical advice. In an emergency, call 911.</p>
+<p>Doscipline is a reminder tool, not medical advice. In an emergency, call 911.</p>
 <p>This website has no cookies or analytics. GitHub, which hosts it, logs visitors’ IP addresses for security.</p>
 </div></footer>
 </body>
@@ -114,19 +114,19 @@ const fill = (name, values = {}) =>
 
 const pages = [
   {
-    path: '', title: 'MedAlarm', description: 'MedAlarm is an iPhone app that reminds you to take your medications. Policies, support and security notices.',
+    path: '', title: 'Doscipline', description: 'Doscipline is an iPhone app that reminds you to take your medications. Policies, support and security notices.',
     body: fill('home.html', {
       notices: active.map((n) => notice(n, 2)).join('\n'),
-      availability: config.released ? '<p>MedAlarm is available on the App Store in the United States.</p>' : '<p>MedAlarm isn’t on the App Store yet. It will be offered in the United States.</p>',
+      availability: config.released ? '<p>Doscipline is available on the App Store in the United States.</p>' : '<p>Doscipline isn’t on the App Store yet. It will be offered in the United States.</p>',
     }),
   },
   ...POLICIES.map((p) => ({
     ...p,
-    body: (config.released ? '' : `<p class="note">${p.id === 'terms' ? 'These terms are for' : 'This policy describes'} MedAlarm 1.0, which hasn’t been released yet.</p>\n`) + readPolicy(p, versions),
+    body: (config.released ? '' : `<p class="note">${p.id === 'terms' ? 'These terms are for' : 'This policy describes'} Doscipline 1.0, which hasn’t been released yet.</p>\n`) + readPolicy(p, versions),
   })),
-  { path: 'support/', title: 'Support', description: 'Contact MedAlarm, download your data or delete your account.', body: fill('support.html') },
+  { path: 'support/', title: 'Support', description: 'Contact Doscipline, download your data or delete your account.', body: fill('support.html') },
   {
-    path: 'security/', title: 'Security notices', description: 'Security incidents that affect MedAlarm.',
+    path: 'security/', title: 'Security notices', description: 'Security incidents that affect Doscipline.',
     body: fill('security.html', {
       notices:
         (active.length ? '' : `<div class="note"><p><strong>No security incidents to report.</strong></p>\n<p>As of ${escape(config.securityAsOf)}.</p></div>\n`) +

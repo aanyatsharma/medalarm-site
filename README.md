@@ -1,6 +1,6 @@
-# MedAlarm website
+# Doscipline website
 
-The public site for MedAlarm: policies, support and security notices. https://aanyatsharma.github.io/medalarm-site/
+The public site for Doscipline: policies, support and security notices. https://aanyatsharma.github.io/medalarm-site/
 
 Plain HTML and CSS, with no JavaScript, cookies, analytics or outside resources. GitHub Pages serves the `docs/` folder. **Don't edit `docs/` by hand**, because the build replaces it.
 

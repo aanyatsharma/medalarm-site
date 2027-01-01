@@ -4,7 +4,7 @@ export default {
   origin: 'https://aanyatsharma.github.io',
   base: '/medalarm-site/',
 
-  // Set to true on the day MedAlarm 1.0 is released, after every row in the
+  // Set to true on the day Doscipline 1.0 is released, after every row in the
   // app repo's docs/legal/REVIEW_NOTES.md section 1 is true.
   released: false,
 
