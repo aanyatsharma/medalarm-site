@@ -1,14 +1,18 @@
 :root {
   color-scheme: light dark;
-  --bg: #f6f8fa; --surface: #ffffff; --line: #e2e8f0; --ink: #0f172a; --muted: #55657a;
-  --accent: #1f6b5f; --soft: #e4f3ef; --warn-bg: #fff4e0; --warn-line: #b45309;
+  /* The app's own colors (its src/styles/tokens.css). Red is only for warnings. */
+  --bg: #f7f6fc; --surface: #ffffff; --line: #dcd7ee; --ink: #17122b; --muted: #5b5478;
+  --accent: #1858ad; --accent-2: #7a2fc4; --soft: #efedf8; --warn-bg: #fdecef; --warn-line: #c81e3f;
+  --card-line: #c4b5ea; --glow: 0 2px 12px rgb(122 47 196 / 0.13);
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b1114; --surface: #151d22; --line: #2a363d; --ink: #f1f5f9; --muted: #9aa8b5;
-    --accent: #4cc2ae; --soft: #123630; --warn-bg: #33260f; --warn-line: #f0b45a;
+    --bg: #000000; --surface: #0f0b1c; --line: #2a1f4d; --ink: #edebff; --muted: #a9a3c9;
+    --accent: #5cb1ff; --accent-2: #b04dff; --soft: #1a1430; --warn-bg: #2a0a14; --warn-line: #ff3b5c;
+    --card-line: #5636a0; --glow: 0 0 13px rgb(140 77 255 / 0.3);
   }
 }
+@media (prefers-contrast: more) { :root { --card-line: var(--muted); --line: var(--muted); --glow: none; } }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
@@ -37,12 +41,12 @@ li { margin-bottom: 0.4rem; }
 li > ul { margin-top: 0.4rem; }
 hr { border: 0; border-top: 1px solid var(--line); margin: 1.75rem 0; }
 .lead { font-size: 1.2rem; }
-.note { padding: 0.9rem 1.1rem; margin: 0 0 1.5rem; border-left: 4px solid var(--accent); border-radius: 0.5rem; background: var(--soft); }
+.note { padding: 0.9rem 1.1rem; margin: 0 0 1.5rem; border-left: 4px solid var(--accent-2); border-radius: 0.5rem; background: var(--soft); }
 .warn { border-left-color: var(--warn-line); background: var(--warn-bg); }
 .note > :last-child { margin-bottom: 0; }
 .note h2 { margin-top: 0; }
 .links { list-style: none; padding: 0; }
-.links li { margin: 0 0 0.75rem; padding: 0.9rem 1.1rem; background: var(--surface); border: 1px solid var(--line); border-radius: 0.9rem; }
+.links li { margin: 0 0 0.75rem; padding: 0.9rem 1.1rem; background: var(--surface); border: 1px solid var(--card-line); border-radius: 0.9rem; box-shadow: var(--glow); }
 .links a { display: inline-block; font-weight: 600; font-size: 1.1rem; }
 .links span { display: block; color: var(--muted); }
 .table { overflow-x: auto; margin: 0 0 1.25rem; border: 1px solid var(--line); border-radius: 0.6rem; background: var(--surface); }
